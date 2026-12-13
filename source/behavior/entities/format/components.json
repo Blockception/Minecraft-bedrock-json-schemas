@@ -60,6 +60,7 @@
     "minecraft:drying_out_timer": { "$ref": "./components/drying_out_timer.json" },
     "minecraft:dweller": { "$ref": "./components/dweller.json" },
     "minecraft:economy_trade_table": { "$ref": "./components/economy_trade_table.json" },
+    "minecraft:entity_rotation_always_follows_head": { "$ref": "./components/entity_rotation_always_follows_head.json" },
     "minecraft:entity_sensor": { "$ref": "./components/entity_sensor.json" },
     "minecraft:environment_sensor": { "$ref": "./components/environment_sensor.json" },
     "minecraft:equip_item": { "$ref": "./components/equip_item.json" },
