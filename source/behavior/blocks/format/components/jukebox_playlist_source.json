@@ -1,0 +1,7 @@
+{
+  "$id": "blockception.minecraft.behavior.blocks.minecraft.jukebox_playlist_source",
+  "title": "Jukebox Playlist Source",
+  "description": "Allows a jukebox directly below this block to use its existing single container as a playlist source.",
+  "type": "object",
+  "additionalProperties": false
+}

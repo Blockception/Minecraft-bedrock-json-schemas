@@ -84,6 +84,7 @@
         "minecraft:geometry": { "$ref": "./components/geometry.json" },
         "minecraft:instrument_sound": { "$ref": "./components/instrument_sound.json" },
         "minecraft:item_visual": { "$ref": "./components/item_visual.json" },
+        "minecraft:jukebox_playlist_source": { "$ref": "./components/jukebox_playlist_source.json" },
         "minecraft:leashable": { "$ref": "./components/leashable.json" },
         "minecraft:light_dampening": { "$ref": "./components/light_dampening.json" },
         "minecraft:light_emission": { "$ref": "./components/light_emission.json" },
