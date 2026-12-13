@@ -82,6 +82,10 @@
       "Destination": "../behavior/poi/blocks.json"
     },
     {
+      "Source": "./behavior/poi/tags.json",
+      "Destination": "../behavior/poi/tags.json"
+    },
+    {
       "Source": "./behavior/recipes/recipes.json",
       "Destination": "../behavior/recipes/recipes.json"
     },
