@@ -204,6 +204,7 @@
     "minecraft:target_nearby_sensor": { "$ref": "./components/target_nearby_sensor.json" },
     "minecraft:teleport": { "$ref": "./components/teleport.json" },
     "minecraft:tick_world": { "$ref": "./components/tick_world.json" },
+    "minecraft:time_marker_sensor": { "$ref": "./components/time_marker_sensor.json" },
     "minecraft:timer": { "$ref": "./components/timer.json" },
     "minecraft:trade_resupply": { "$ref": "./components/trade_resupply.json" },
     "minecraft:trade_table": { "$ref": "./components/trade_table.json" },
