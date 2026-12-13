@@ -17,6 +17,7 @@
             "minecraft:overworld",
             "minecraft:frozen_ocean",
             "minecraft:mesa",
+            "minecraft:noise_gradient",
             "minecraft:swamp",
             "minecraft:capped",
             "minecraft:the_end"
@@ -24,6 +25,10 @@
         }
       },
       "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "minecraft:noise_gradient" } } },
+          "then": { "$ref": "./noise_gradient.json" }
+        },
         {
           "if": {
             "properties": {
