@@ -197,6 +197,7 @@
     "minecraft:spawn_entity": { "$ref": "./components/spawn_entity.json" },
     "minecraft:spawn_on_death": { "$ref": "./components/spawn_on_death.json" },
     "minecraft:spell_effects": { "$ref": "./components/spell_effects.json" },
+    "minecraft:spherical_look_control": { "$ref": "./components/spherical_look_control.json" },
     "minecraft:strength": { "$ref": "./components/strength.json" },
     "minecraft:suspect_tracking": { "$ref": "./components/suspect_tracking.json" },
     "minecraft:tameable": { "$ref": "./components/tameable.json" },

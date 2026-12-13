@@ -1,0 +1,38 @@
+{
+  "$id": "blockception.minecraft.behavior.entities.minecraft.spherical_look_control",
+  "title": "Spherical Look Control",
+  "description": "Turns the entity's head toward targets set by look behaviors along the shortest arc in 3D.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pitch_limits": {
+      "title": "Pitch Limits",
+      "description": "Allowed pitch in degrees, from -90 (straight up) to 90 (straight down). Set both limits to the same value for fixed pitch.",
+      "default": { "min": -90, "max": 90 },
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": { "type": "number", "minimum": -90, "maximum": 90 },
+        "max": { "type": "number", "minimum": -90, "maximum": 90 }
+      }
+    },
+    "pitch_recovery_speed": {
+      "title": "Pitch Recovery Speed",
+      "description": "Speed in degrees per second used to return the head's pitch to the nearest value within `pitch_limits` when no look request is present. Set to zero to disable idle pitch recovery. Does not limit turning toward requested targets.",
+      "default": 60,
+      "maximum": 3600,
+      "minimum": 0,
+      "type": "number"
+    },
+    "reference_distance": {
+      "title": "Reference Distance",
+      "description": "Distance in blocks at or below which the look behavior's average pitch and yaw speed applies unchanged. Beyond this distance, turn speed is multiplied by `reference_distance` divided by the target distance. Distance is measured from the entity's breathing point to the requested look position. Applies only to position targets. Omit to disable distance scaling.",
+      "exclusiveMinimum": 0,
+      "type": "number"
+    }
+  }
+}
