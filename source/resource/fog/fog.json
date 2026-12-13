@@ -134,16 +134,23 @@
           "additionalProperties": false,
           "patternProperties": {
             "^\\d*\\.?\\d+$": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 128
+              "type": "number"
             }
           }
         },
         {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 128
+          "type": "number"
+        }
+      ]
+    },
+    "media_coefficient": {
+      "anyOf": [
+        { "$ref": "../lighting/format/color.json" },
+        {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number", "minimum": 0, "maximum": 1 }
         }
       ]
     },
@@ -154,12 +161,12 @@
           "additionalProperties": false,
           "patternProperties": {
             "^\\d*\\.?\\d+$": {
-              "$ref": "../lighting/format/color.json"
+              "$ref": "#/definitions/media_coefficient"
             }
           }
         },
         {
-          "$ref": "../lighting/format/color.json"
+          "$ref": "#/definitions/media_coefficient"
         }
       ]
     },
@@ -179,12 +186,12 @@
         },  
         "max_density_height": {
           "title": "Maximum Density Height",
-          "description": "The height in blocks that the ground fog will become it's maximum density.",
+          "description": "The height in blocks at which ground fog reaches maximum density.",
           "$ref": "#/definitions/height_or_keyframe"
         },
         "zero_density_height": {
           "title": "Zero Density Height",
-          "description": "The height in blocks that the ground fog will be completely transparent and begin to appear. This value needs to be at least 1 higher than `max_density_height`.",
+          "description": "The height in blocks at which ground fog becomes transparent.",
           "$ref": "#/definitions/height_or_keyframe"
         },
         "uniform": {
