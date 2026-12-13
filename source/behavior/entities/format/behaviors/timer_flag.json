@@ -1,7 +1,7 @@
 {
   "$id": "blockception.minecraft.behavior.entities.minecraft.behavior.timer_flag",
   "title": "Timer Flag",
-  "description": "Fires an event when this behavior starts, then waits for a duration before stopping. When stopping due to that timeout or due to being interrupted by another behavior, fires another event. query.timer_flag_<n> will return 1.0 on both the client and server when this behavior is running, and 0.0 otherwise.",
+  "description": "Fires an event when this behavior starts, then waits for a duration before stopping. Fires another event on timeout and, by default, when another behavior interrupts it. query.timer_flag_<n> will return 1.0 on both the client and server when this behavior is running, and 0.0 otherwise.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -39,6 +39,12 @@
       "title": "On End",
       "$ref": "../types/trigger.json",
       "description": "Event to run when the goal ends."
+    },
+    "trigger_on_end_when_interrupted": {
+      "title": "Trigger On End When Interrupted",
+      "description": "Whether the 'on_end' events run when another goal interrupts this goal before its duration elapses.",
+      "default": true,
+      "type": "boolean"
     },
     "on_start": {
       "title": "On Start",
