@@ -7,7 +7,7 @@
   "properties": {
     "function": {
       "type": "string",
-      "const": "carry_over_block_entity_data",
+      "enum": ["carry_over_block_entity_data", "minecraft:carry_over_block_entity_data"],
       "description": "UNDOCUMENTED.",
       "title": "Function"
     },
