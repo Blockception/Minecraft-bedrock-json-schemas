@@ -20,9 +20,9 @@
     "container_type": {
       "type": "string",
       "default": "none",
-      "description": "Type of container this entity has. Can be horse, minecart_chest, chest_boat, minecart_hopper, inventory, container or hopper",
+      "description": "Type of container this entity has.",
       "title": "Container Type",
-      "enum": ["horse", "minecart_chest", "chest_boat", "minecart_hopper", "inventory", "container", "hopper"]
+      "enum": ["none", "horse", "minecart_chest", "chest_boat", "minecart_hopper", "inventory", "container", "hopper"]
     },
     "inventory_size": {
       "type": "integer",
@@ -33,7 +33,7 @@
     "private": {
       "type": "boolean",
       "default": false,
-      "description": "If true, only the entity can access the inventory.",
+      "description": "If true, the entity will not drop its inventory on death.",
       "title": "Private"
     },
     "restrict_to_owner": {
