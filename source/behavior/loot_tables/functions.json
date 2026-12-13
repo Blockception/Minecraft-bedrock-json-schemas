@@ -13,6 +13,7 @@
         "enchant_randomly",
         "enchant_with_levels",
         "exploration_map",
+        "explosion_decay",
         "fill_container",
         "furnace_smelt",
         "looting_enchant",
@@ -40,6 +41,7 @@
         "minecraft:enchant_randomly",
         "minecraft:enchant_with_levels",
         "minecraft:exploration_map",
+        "minecraft:explosion_decay",
         "minecraft:fill_container",
         "minecraft:furnace_smelt",
         "minecraft:looting_enchant",
@@ -92,6 +94,10 @@
     {
       "if": { "properties": { "function": { "type": "string", "pattern": "^(minecraft:)*enchant_with_levels$" } } },
       "then": { "$ref": "./functions/enchant_with_levels.json" }
+    },
+    {
+      "if": { "properties": { "function": { "enum": ["explosion_decay", "minecraft:explosion_decay"] } } },
+      "then": { "$ref": "./functions/explosion_decay.json" }
     },
     {
       "if": { "properties": { "function": { "type": "string", "pattern": "^(minecraft:)*exploration_map$" } } },

@@ -1,0 +1,16 @@
+{
+  "$id": "blockception.minecraft.behavior.loot_tables.explosion_decay",
+  "title": "Explosion Decay",
+  "description": "Reduces the number of dropped items when an explosion destroys a block.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["function"],
+  "properties": {
+    "function": { "enum": ["explosion_decay", "minecraft:explosion_decay"] },
+    "conditions": {
+      "title": "Conditions",
+      "type": "array",
+      "items": { "$ref": "../conditions.json" }
+    }
+  }
+}
