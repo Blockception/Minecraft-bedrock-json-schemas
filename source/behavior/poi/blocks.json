@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "blockception.minecraft.behavior.poi.blocks",
+  "title": "Point Of Interest Block",
+  "description": "Defines which blocks Minecraft treats as a point of interest and how entities can use them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "minecraft:poi_block"],
+  "properties": {
+    "format_version": { "$ref": "../../general/format_version.json" },
+    "minecraft:poi_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "blocks"],
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["identifier"],
+          "properties": {
+            "identifier": { "$ref": "./identifier.json" }
+          }
+        },
+        "blocks": {
+          "title": "Blocks",
+          "description": "List of blocks that represent this point of interest in a world.",
+          "type": "array",
+          "items": { "$ref": "./identifier.json" }
+        },
+        "tags": {
+          "title": "Tags",
+          "description": "Tags that classify this point of interest.",
+          "type": "array",
+          "items": { "$ref": "./identifier.json" },
+          "default": []
+        },
+        "tickets": {
+          "title": "Tickets",
+          "description": "The number of entities that can reserve a POI of this type.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 0
+        },
+        "usable_distance": {
+          "title": "Usable Distance",
+          "description": "The distance in blocks at which an entity can use this point of interest.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 1
+        }
+      }
+    }
+  }
+}

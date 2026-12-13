@@ -78,6 +78,10 @@
       "Destination": "../behavior/loot_tables/loot_tables.json"
     },
     {
+      "Source": "./behavior/poi/blocks.json",
+      "Destination": "../behavior/poi/blocks.json"
+    },
+    {
       "Source": "./behavior/recipes/recipes.json",
       "Destination": "../behavior/recipes/recipes.json"
     },

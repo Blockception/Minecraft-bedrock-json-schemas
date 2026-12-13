@@ -591,6 +591,21 @@
     },
     {
       "fileMatch": [
+        "behavior_packs/*/poi/blocks/*.{json,jsonc,json5,templ,modl,jsonte}",
+        "*behavior*pack*/poi/blocks/*.{json,jsonc,json5,templ,modl,jsonte}",
+        "*Behavior*Pack*/poi/blocks/*.{json,jsonc,json5,templ,modl,jsonte}",
+        "*BP*/poi/blocks/*.{json,jsonc,json5,templ,modl,jsonte}",
+        "*bp*/poi/blocks/*.{json,jsonc,json5,templ,modl,jsonte}",
+        "behavior_packs/*/poi/blocks/**/*.{json,jsonc,json5,templ,modl,jsonte}",
+        "*behavior*pack*/poi/blocks/**/*.{json,jsonc,json5,templ,modl,jsonte}",
+        "*Behavior*Pack*/poi/blocks/**/*.{json,jsonc,json5,templ,modl,jsonte}",
+        "*BP*/poi/blocks/**/*.{json,jsonc,json5,templ,modl,jsonte}",
+        "*bp*/poi/blocks/**/*.{json,jsonc,json5,templ,modl,jsonte}"
+      ],
+      "url": "https://raw.githubusercontent.com/Blockception/Minecraft-bedrock-json-schemas/main/behavior/poi/blocks.json"
+    },
+    {
+      "fileMatch": [
         "behavior_packs/*/voxel_shapes/*.{json,jsonc,json5,templ,modl,jsonte}",
         "*behavior*pack*/voxel_shapes/*.{json,jsonc,json5,templ,modl,jsonte}",
         "*Behavior*Pack*/voxel_shapes/*.{json,jsonc,json5,templ,modl,jsonte}",
