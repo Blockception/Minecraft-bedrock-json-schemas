@@ -11,6 +11,12 @@
       "description": "UNDOCUMENTED.",
       "title": "Function"
     },
+    "entity_storage": {
+      "title": "Entity Storage",
+      "description": "Copies stored entities to the dropped item without releasing them.",
+      "type": "boolean",
+      "default": false
+    },
     "dynamic_properties": {
       "title": "Dynamic Properties",
       "description": "When looting a block with a block-entity and dynamic-properties, it will try to carry its dynamic-properties over to the created item-stack",
