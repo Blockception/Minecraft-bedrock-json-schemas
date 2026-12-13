@@ -63,6 +63,7 @@
               "minecraft:stone_tier",
               "minecraft:stone_tool_materials",
               "minecraft:sulfur_cube_archetype_bouncy",
+              "minecraft:sulfur_cube_archetype_cold",
               "minecraft:sulfur_cube_archetype_regular",
               "minecraft:sulfur_cube_archetype_slow_flat",
               "minecraft:sulfur_cube_archetype_fast_flat",
