@@ -9,7 +9,8 @@
     "minimum_critical_power": {
       "type": "number",
       "title": "Minimum Critical Power",
-      "description": "How long you must charge a projectile for it to critically hit."
+      "default": -1,
+      "description": "Specifies the minimum launch power a player must reach for the projectile to critically hit. Negative values disable critical hits."
     },
     "projectile_entity": {
       "title": "Projectile Entity",
