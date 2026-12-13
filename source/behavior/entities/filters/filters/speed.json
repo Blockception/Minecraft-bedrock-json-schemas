@@ -1,0 +1,22 @@
+{
+  "$id": "blockception.minecraft.behavior.entities.filters.speed",
+  "title": "Speed",
+  "description": "Compares the subject's speed in meters per second. Vertical speed is signed.",
+  "type": "object",
+  "required": ["test", "value"],
+  "properties": {
+    "test": {
+      "title": "Test",
+      "type": "string",
+      "enum": ["speed", "horizontal_speed", "vertical_speed"]
+    },
+    "operator": { "$ref": "./types/operator.json" },
+    "subject": { "$ref": "./types/subject.json" },
+    "value": {
+      "title": "Value",
+      "description": "The speed to compare against, in meters per second.",
+      "type": "number"
+    }
+  },
+  "examples": [{ "test": "vertical_speed", "operator": "<", "value": -1.5 }]
+}
