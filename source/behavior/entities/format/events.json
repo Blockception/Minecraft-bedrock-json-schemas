@@ -163,6 +163,22 @@
             { "example:property": "math.random(0, 10)" }
           ]
         },
+        "place_feature": {
+          "title": "Place Feature",
+          "description": "Allowing features to be placed at the entity's position",
+          "type": "object", 
+          "additionalProperties": false,
+          "properties": {
+            "feature": {
+              "title": "Feature",
+              "description": "Specify the type of feature to place",
+              "type": "string"
+            },
+            "target": {
+              "$ref": "../filters/filters/types/subject.json"
+            }
+          }
+        },
         "queue_command": {
           "description": "Queues a command to be executed.",
           "properties": {
