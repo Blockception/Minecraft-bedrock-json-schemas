@@ -361,6 +361,24 @@
           },
           "examples": [{ "vibration": "shear" }, { "vibration": "entity_act" }, { "vibration": "entity_interact" }]
         },
+        "drop_item": {
+          "title": "Drop Item",
+          "description": "Allows an entity to drop its item in a given slot",
+          "type": "object",
+          "properties": {
+            "slot": {
+              "enum": [
+                "slot.armor.head",
+                "slot.armor.chest",
+                "slot.armor.legs",
+                "slot.armor.feet",
+                "slot.armor.body",
+                "slot.weapon.offhand",
+                "slot.weapon.mainhand"
+              ]
+            }
+          }
+        },
         "set_property": {
           "title": "Set Property",
           "description": "Sets a property on the entity.",
@@ -378,6 +396,22 @@
             { "example:property": "one" },
             { "example:property": "math.random(0, 10)" }
           ]
+        },
+        "place_feature": {
+          "title": "Place Feature",
+          "description": "Allowing features to be placed at the entity's position",
+          "type": "object", 
+          "additionalProperties": false,
+          "properties": {
+            "feature": {
+              "title": "Feature",
+              "description": "Specify the type of feature to place",
+              "type": "string"
+            },
+            "target": {
+              "$ref": "../filters/filters/types/subject.json"
+            }
+          }
         },
         "queue_command": {
           "description": "Queues a command to be executed.",
@@ -401,6 +435,87 @@
                   }
                 }
               ]
+            }
+          }
+        },
+        "play_sound": {
+          "title": "Play Sound",
+          "description": "Allows the owner entity to emit sounds",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sound": {
+              "title": "Sound",
+              "description": "Specifies the sound event to play",
+              "type": "string"
+            }
+          }
+        },
+        "emit_particle": {
+          "title": "Emit Particle",
+          "description": "Allowing particles to be emitted at the center of the entity's bounding box",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "particle": {
+              "title": "Particle",
+              "description": "Specifies the type of particle to emit",
+              "type": "string"
+            }
+          }
+        },
+        "stop_movement": {
+          "title": "Stop Movement",
+          "description": "Stops the entity's movement",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stop_vertical_movement": {
+              "title": "Stop Vertical Movement",
+              "description": "Specifies whether vertical movement should be stopped",
+              "type": "boolean",
+              "default": false
+            },
+            "stop_horizontal_movement": {
+              "title": "Stop Horizontal Movement",
+              "description": "Specifies whether horizontal movement should be stopped",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "set_home_position": {
+          "title": "Set Home Position",
+          "description": "Sets the entity's home position to its current position",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "first_valid": {
+          "title": "First Valid",
+          "description": "Will evaluate every filter in order and execute the first valid one",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/event_base"
+          }
+        },
+        "unleash": {
+          "title": "Unleash",
+          "description": "Determine how to unleash itself and/or attached entities",
+          "type": "object", 
+          "additionalProperties": false,
+          "properties": {
+            "unleash_self": {
+              "title": "Unleash Self",
+              "description": "If true, it unleashes the entity from the entity it is leashed to",
+              "type": "boolean",
+              "default": false
+            },
+            "unleash_others": {
+              "title": "Unleash Others",
+              "description": "If true, it unleashes all entities that are leashed to the entity",
+              "type": "boolean",
+              "default": false
             }
           }
         },
