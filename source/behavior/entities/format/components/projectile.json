@@ -357,6 +357,11 @@
               "description": "Range of damage to apply on impact. A random value in `[min, max]` is rolled per hit and the velocity-scaled `power_multiplier` term is added to it to define the projectile's base damage.",
               "$ref": "../../../../general/min_max_float.json"
             },
+            "death_message_override": {
+              "title": "Death Message Override",
+              "description": "A localization key to use as the death message when the impact damage kills an entity. If omitted, the default death message for projectiles is used. `%1$s` is the name of the killed entity and `%2$s` is the name of the projectile's owner, or of the projectile itself if it has no owner.",
+              "type": "string"
+            },
             "destroy_on_hit": {
               "title": "Destroy On Hit",
               "type": "boolean",
@@ -404,6 +409,12 @@
               "type": "number",
               "default": 0,
               "description": "Multiplied by the projectile's velocity and added to the rolled `damage` to define the projectile's base damage, so it can be used on its own to scale damage by the projectile's velocity."
+            },
+            "scale_damage_with_difficulty": {
+              "title": "Scale Damage With Difficulty",
+              "description": "Scales impact damage to players from mob projectiles with world difficulty.",
+              "default": true,
+              "type": "boolean"
             },
             "set_last_hurt_requires_damage": {
               "title": "Set Last Hurt Requires Damage",

@@ -7,9 +7,15 @@
   "properties": {
     "function": {
       "type": "string",
-      "const": "carry_over_block_entity_data",
+      "enum": ["carry_over_block_entity_data", "minecraft:carry_over_block_entity_data"],
       "description": "UNDOCUMENTED.",
       "title": "Function"
+    },
+    "entity_storage": {
+      "title": "Entity Storage",
+      "description": "Copies stored entities to the dropped item without releasing them.",
+      "type": "boolean",
+      "default": false
     },
     "dynamic_properties": {
       "title": "Dynamic Properties",

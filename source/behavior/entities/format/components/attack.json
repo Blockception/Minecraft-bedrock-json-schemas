@@ -23,8 +23,8 @@
     "effect_duration": {
       "anyOf": [
         {
-          "type": "integer",
-          "default": 1,
+          "type": "number",
+          "default": 0,
           "minimum": 0
         },
         {

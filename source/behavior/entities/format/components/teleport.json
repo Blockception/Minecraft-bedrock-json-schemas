@@ -6,6 +6,12 @@
   "additionalProperties": false,
   "required": [],
   "properties": {
+    "can_teleport_into_liquid": {
+      "title": "Can Teleport Into Liquid",
+      "description": "If set to true, the entity can teleport into blocks that contain liquids, such as water.",
+      "default": false,
+      "type": "boolean"
+    },
     "dark_teleport_chance": {
       "type": "number",
       "default": 0.01,
@@ -30,6 +36,12 @@
       "description": "Minimum amount of time in seconds between random teleports.",
       "title": "Minimum Random Teleport Time"
     },
+    "on_teleport_sound": {
+      "title": "On Teleport Sound",
+      "description": "The level sound event which is played after a successful teleportation. Entities without a sound bound to this event play the default teleport sound. Use 'undefined' for a silent teleport.",
+      "$ref": "../../../../general/sound_event.json",
+      "default": "teleport"
+    },
     "random_teleport_cube": {
       "title": "Random Teleport Cube",
       "description": "Entity will teleport to a random position within the area defined by this cube.",
@@ -45,7 +57,7 @@
     "target_distance": {
       "type": "number",
       "default": 16.0,
-      "description": "Maximum distance the entity will teleport when chasing a target.",
+      "description": "Minimum distance the entity needs to be from the target to start teleporting towards it.",
       "title": "Target Distance"
     },
     "target_teleport_chance": {
@@ -55,6 +67,30 @@
       "title": "Target Teleport Chance",
       "minimum": 0.0,
       "maximum": 1.0
+    },
+    "target_teleport_distance": {
+      "title": "Target Teleport Distance",
+      "description": "The minimum and maximum distance the entity can teleport toward the target. Negative values teleport away from the target. Values need to be between -32 and 32.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": { "type": "number", "minimum": -32, "maximum": 32 },
+        "max": { "type": "number", "minimum": -32, "maximum": 32 }
+      },
+      "default": { "min": 16, "max": 16 }
+    },
+    "target_teleport_offset": {
+      "title": "Target Teleport Offset",
+      "description": "The maximum random offset, on each axis and in either direction, added to the teleport directional vector. The y offset is rounded down to whole blocks. Values need to be between 0 and 32.",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number", "minimum": 0, "maximum": 32 },
+      "default": [4, 8, 4]
     },
     "teleports_on_projectile_hit": {
       "title": "Teleports On Projectile Hit",

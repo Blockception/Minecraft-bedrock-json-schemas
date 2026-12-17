@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "blockception.minecraft.behavior.poi.tags",
+  "title": "Point Of Interest Tag",
+  "description": "Defines a point of interest tag and its place in the tag hierarchy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "minecraft:poi_tag"],
+  "properties": {
+    "format_version": { "$ref": "../../general/format_version.json" },
+    "minecraft:poi_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["identifier"],
+          "properties": {
+            "identifier": { "$ref": "./identifier.json" }
+          }
+        },
+        "parents": {
+          "title": "Parents",
+          "description": "Broader tags that this tag inherits.",
+          "type": "array",
+          "items": { "$ref": "./identifier.json" },
+          "default": []
+        },
+        "children": {
+          "title": "Children",
+          "description": "More specific tags that inherit this tag.",
+          "type": "array",
+          "items": { "$ref": "./identifier.json" },
+          "default": []
+        }
+      }
+    }
+  }
+}

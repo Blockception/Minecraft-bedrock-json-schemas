@@ -22,6 +22,12 @@
             "examples": ["animation.", "controller."]
           }
         },
+        "clear_behaviors_on_component_changes": {
+          "title": "Clear Behaviors On Component Changes",
+          "description": "Clears all AI goals when components change. By default, only affected goals are rebuilt.",
+          "type": "boolean",
+          "default": false
+        },
         "identifier": {
           "$ref": "../../../general/entity/identifier.json",
           "description": "Sets the identifier for this entity's description.",

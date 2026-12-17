@@ -4,18 +4,21 @@
   "type": "object",
   "title": "Weight",
   "description": "This component allows players to set a priority for how often that mob should spawn. Mobs with lower weight values will have a lower chance to spawn than mobs with higher weight values.",
+  "required": ["default"],
   "properties": {
     "default": {
       "type": "integer",
-      "description": "This is the priority of the mob spawning out of 100.",
+      "description": "The relative weight of this mob when selecting which mob to spawn.",
       "title": "Default",
-      "maximum": 100
+      "minimum": 0
     },
     "rarity": {
       "type": "integer",
       "description": "UNDOCUMENTED.",
       "$comment": "UNDOCUMENTED.",
-      "title": "Rarity"
+      "title": "Rarity",
+      "minimum": 0,
+      "default": 0
     }
   }
 }

@@ -446,6 +446,10 @@
               "then": { "$ref": "./filters/rider_count.json" }
             },
             {
+              "if": { "properties": { "test": { "enum": ["speed", "horizontal_speed", "vertical_speed"] } } },
+              "then": { "$ref": "./filters/speed.json" }
+            },
+            {
               "if": { "properties": { "test": { "const": "surface_mob" } } },
               "then": { "$ref": "./filters/surface_mob.json" }
             },

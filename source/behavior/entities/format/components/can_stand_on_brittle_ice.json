@@ -1,0 +1,7 @@
+{
+  "$id": "blockception.minecraft.behavior.entities.minecraft.can_stand_on_brittle_ice",
+  "title": "Can Stand On Brittle Ice",
+  "description": "Defines whether a mob can stand on brittle ice without it cracking.",
+  "type": "object",
+  "additionalProperties": false
+}

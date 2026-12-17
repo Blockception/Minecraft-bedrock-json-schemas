@@ -1,69 +1,94 @@
 {
   "$id": "blockception.minecraft.behavior.entities.minecraft.trail",
-  "description": "Defines the entity's trail to carry items.",
+  "description": "Causes an entity to leave a trail of blocks as it moves about the world. Obeys Mob Griefing rules.",
   "type": "object",
   "title": "Trail",
   "additionalProperties": false,
   "properties": {
     "block_type": {
+      "title": "Block Type",
+      "description": "The type of block that is placed. Solid blocks cannot be placed at the entity's position when offset is [0, 0, 0].",
       "type": "string",
-      "default": "air",
-      "description": "The type of block you wish to be spawned by the entity as it move about the world. Solid blocks may not be spawned at an offset of ().",
-      "title": "Block Type"
+      "default": "air"
     },
-    "replaceable_blocks": {
-      "title": "Replaceable Blocks",
-      "type": "array",
-      "description": "A list of blocks that can be replaced by the trail block.",
-      "items": {
-        "$ref": "../../../../general/block/reference.json"
-      },
-      "default": []
+    "shape": {
+      "title": "Shape",
+      "description": "Controls the horizontal placement pattern. 'corners' places four corner blocks, 'square' fills a square, and 'circle' fills a circular disk.",
+      "type": "string",
+      "enum": ["corners", "square", "circle"],
+      "default": "corners"
     },
-    "radius": {
-      "title": "Radius",
+    "extent": {
+      "title": "Extent",
+      "description": "Maximum horizontal distance from the center at which blocks can be placed.",
       "type": "integer",
-      "minimum": -1,
+      "minimum": 0,
       "maximum": 16,
-      "default": -1,
-      "description": "The radius of the horizontal square of blocks placed by the trail, centered on spawn_offset."
+      "default": 0
     },
-    "force_replace_matched_blocks": {
-      "title": "Force Replace Matched Blocks",
-      "type": "boolean",
-      "default": false,
-      "description": "When true, replaces blocks matching replaceable_blocks even when normal block placement rules would prevent placement."
-    },
-    "spawn_filter": {
-      "$ref": "../../filters/filters.json",
-      "description": "One or more conditions that must be met in order to cause the chosen block type to spawn.",
-      "title": "Spawn Filter"
-    },
-    "spawn_offset": {
+    "offset": {
+      "title": "Offset",
+      "description": "Offset from the entity's position for placement and checks. X and Z rotate with the nearest cardinal facing. Y is vertical.",
       "type": "array",
-      "default": [0, 0, 0],
-      "description": "The distance from the entities current position to spawn the block. Capped at up to 16 blocks away. The X value is left/right(-/+), the Z value is backward/forward(-/+), the Y value is below/above(-/+).",
-      "title": "Spawn Offset",
-      "items": [
-        {
-          "type": "number",
-          "title": "X"
-        },
-        {
-          "type": "number",
-          "title": "Y"
-        },
-        {
-          "type": "number",
-          "title": "Z"
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number", "minimum": -16, "maximum": 16 },
+      "default": [0, 0, 0]
+    },
+    "placement_filter": {
+      "title": "Placement Filter",
+      "description": "Entity conditions that must pass before the trail places blocks.",
+      "$ref": "../../filters/filters.json"
+    },
+    "placement_checks": {
+      "title": "Placement Checks",
+      "description": "Use 'none' to skip checks, 'block' to check block conditions, or 'standard' to also check normal placement rules such as entity clearance.",
+      "type": "string",
+      "enum": ["none", "block", "standard"],
+      "default": "block"
+    },
+    "placement_conditions": {
+      "title": "Placement Conditions",
+      "description": "All conditions must pass. Block types within a condition are alternatives.",
+      "type": "array",
+      "minItems": 1,
+      "default": [{ "y_offset": 0, "block_types": ["minecraft:air"] }],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "y_offset": {
+            "title": "Y Offset",
+            "description": "Vertical offset from the trail block placement position.",
+            "type": "integer",
+            "minimum": -16,
+            "maximum": 16,
+            "default": 0
+          },
+          "block_types": {
+            "title": "Block Types",
+            "description": "Block types that satisfy this condition at its vertical offset from the placement position.",
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "../../../../general/block/reference.json" }
+          }
         }
-      ]
+      }
+    },
+    "place_only_on_block_position_change": {
+      "title": "Place Only On Block Position Change",
+      "description": "If true, the entity places blocks only when it moves into a different block position or lands.",
+      "type": "boolean",
+      "default": false
     }
   },
   "examples": [
     {
-      "block_type": "air",
-      "spawn_offset": [0, 0, 0]
+      "block_type": "minecraft:frosted_ice",
+      "shape": "circle",
+      "extent": 3,
+      "offset": [0, -1, 0],
+      "placement_conditions": [{ "block_types": ["minecraft:water"] }]
     }
   ]
 }

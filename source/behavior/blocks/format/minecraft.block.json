@@ -69,6 +69,7 @@
         //Components
         "minecraft:block_entity": { "$ref": "./components/block_entity.json" },
         "minecraft:chest_obstruction": { "$ref": "./components/chest_obstruction.json" },
+        "minecraft:climbable": { "$ref": "./components/climbable.json" },
         "minecraft:collision_box": { "$ref": "./components/collision_box.json" },
         "minecraft:connection_rule": { "$ref": "./components/connection_rule.json" },
         "minecraft:crafting_table": { "$ref": "./components/crafting_table.json" },
@@ -84,6 +85,7 @@
         "minecraft:geometry": { "$ref": "./components/geometry.json" },
         "minecraft:instrument_sound": { "$ref": "./components/instrument_sound.json" },
         "minecraft:item_visual": { "$ref": "./components/item_visual.json" },
+        "minecraft:jukebox_playlist_source": { "$ref": "./components/jukebox_playlist_source.json" },
         "minecraft:leashable": { "$ref": "./components/leashable.json" },
         "minecraft:light_dampening": { "$ref": "./components/light_dampening.json" },
         "minecraft:light_emission": { "$ref": "./components/light_emission.json" },

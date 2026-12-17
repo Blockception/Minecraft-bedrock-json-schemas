@@ -1,0 +1,7 @@
+{
+  "title": "Identifier",
+  "description": "A namespaced identifier for a point of interest, tag or block.",
+  "type": "string",
+  "pattern": "^\\w+:\\w+$",
+  "examples": ["example:waypoint"]
+}

@@ -32,7 +32,7 @@
                 "anyOf": [
                   {
                     "type": "number",
-                    "default": 1,
+                    "default": 0,
                     "minimum": 0
                   },
                   {
@@ -43,7 +43,8 @@
               "display_on_screen_animation": {
                 "type": "boolean",
                 "title": "Display On Screen Animation",
-                "description": "Boolean value. When set to true, applying this effect displays an animated graphic on-screen similar to the totem of undying effect. Obviously, this only works for players. Defaults to false."
+                "description": "Whether the effect displays an on-screen animation.",
+                "default": false
               },
               "effect": {
                 "$ref": "../../../../general/vanilla/effect.json",
@@ -53,7 +54,8 @@
               "visible": {
                 "type": "boolean",
                 "title": "Visible",
-                "description": "Boolean value. When set to true, the effect will be visible to the player. Defaults to true."
+                "description": "Whether the effect is visible.",
+                "default": true
               }
         }
       },

@@ -1,0 +1,7 @@
+{
+  "$id": "blockception.minecraft.behavior.entities.minecraft.entity_rotation_always_follows_head",
+  "title": "Entity Rotation Always Follows Head",
+  "description": "Keeps the entity's rotation aligned with its head after look behaviors run. This overrides the yaw set by movement components, so it is intended for entities that turn in place.",
+  "type": "object",
+  "additionalProperties": false
+}

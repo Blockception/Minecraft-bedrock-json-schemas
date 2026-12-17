@@ -1,6 +1,6 @@
 {
   "$id": "blockception.minecraft.behavior.entities.minecraft.freezing_immune",
-  "description": "Defines whether an entity should be affected by freezing.",
+  "description": "Prevents freezing buildup from powder snow and the Freezing mob effect, but does not prevent the mob effect from being applied or displaying particles. Use minecraft:mob_effect_immunity to block the Freezing mob effect.",
   "type": "object",
   "title": "Freezing Immune",
   "additionalProperties": false,

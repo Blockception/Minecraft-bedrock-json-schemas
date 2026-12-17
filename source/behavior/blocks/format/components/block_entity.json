@@ -13,8 +13,8 @@
     },
     "container": {
       "title": "Container",
-      "description": "[EXPERIMENTAL] Adds a container to this block.",
-      "type": "object", 
+      "description": "Adds a container to this block.",
+      "type": "object",
       "additionalProperties": false,
       "required": ["slot_count"],
       "properties": {

@@ -1,0 +1,37 @@
+{
+  "$id": "blockception.minecraft.behavior.entities.minecraft.time_marker_sensor",
+  "title": "Time Marker Sensor",
+  "description": "Fires entity events when named time markers fire on world clocks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["triggers"],
+  "properties": {
+    "triggers": {
+      "title": "Triggers",
+      "description": "The world clock time markers to listen for. Entries identical to an earlier entry are ignored.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["clock", "time_marker", "on_time_marker"],
+        "properties": {
+          "clock": {
+            "title": "Clock",
+            "description": "The name of the world clock to listen to.",
+            "type": "string"
+          },
+          "time_marker": {
+            "title": "Time Marker",
+            "description": "The name of the time marker on the clock to listen for.",
+            "type": "string"
+          },
+          "on_time_marker": {
+            "title": "On Time Marker",
+            "description": "Event to fire on this entity when the time marker fires.",
+            "$ref": "../types/trigger.json"
+          }
+        }
+      }
+    }
+  }
+}

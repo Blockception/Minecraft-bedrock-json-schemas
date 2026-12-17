@@ -1,0 +1,21 @@
+{
+  "$id": "blockception.minecraft.behavior.blocks.minecraft.climbable",
+  "title": "Climbable",
+  "description": "Defines the climbable properties of this block.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["can_climb"],
+  "properties": {
+    "can_climb": {
+      "title": "Can Climb",
+      "description": "Whether an entity can climb this block when its feet are sharing the same position as the block.",
+      "type": "boolean"
+    },
+    "can_hold_position_while_sneaking": {
+      "title": "Can Hold Position While Sneaking",
+      "description": "Whether the player can stop descending and hold their position when sneaking. Defaults to false.",
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
