@@ -7,12 +7,12 @@
     "components": {
       "minecraft:collision_box": [
         {
-          "origin": [-8, 0, -8],
-          "size": [16, 8, 16]
+          "min": [0, 0, 0],
+          "max": [16, 8, 16]
         },
         {
-          "origin": [-8, 10, -8],
-          "size": [16, 6, 16]
+          "min": [0, 10, 0],
+          "max": [16, 16, 16]
         }
       ]
     }
